@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noir Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-soft: #0f0f0f;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-strong: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f6f6f6;
+      --muted: #a8a8a8;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 24%),
+        linear-gradient(180deg, #050505 0%, #090909 42%, #030303 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+    }
+
+    .background-glow {
+      position: fixed;
+      inset: auto;
+      width: 320px;
+      height: 320px;
+      border-radius: 999px;
+      filter: blur(80px);
+      opacity: 0.17;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-one {
+      top: 80px;
+      left: -80px;
+      background: #f2f2f2;
+    }
+
+    .bg-two {
+      right: -110px;
+      bottom: 100px;
+      background: #bfbfbf;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+    }
+
+    .container,
+    .site-header,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-header {
+      width: min(1120px, calc(100% - 32px));
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 14px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.92rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #919191);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.5);
+    }
+
+    .brand-profile {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      filter: grayscale(100%) contrast(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 28px auto 0;
+      padding-bottom: 80px;
+    }
+
+    .hero {
+      min-height: 560px;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      margin: 14px 0 16px;
+      font-size: clamp(2.3rem, 4vw, 4.6rem);
+      line-height: 1.04;
+      max-width: 11ch;
+    }
+
+    .hero-copy p {
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #dadada;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-actions {
+      margin-top: 26px;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-image-frame {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 5;
+      border-radius: 34px;
+      padding: 12px;
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 26px;
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    .section-head,
+    .about {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      padding: 8px 2px;
+    }
+
+    .section-head h2,
+    .about h2 {
+      margin: 12px 0 0;
+      font-size: clamp(1.7rem, 2vw, 2.6rem);
+    }
+
+    .section-note,
+    .about p,
+    .helper-text {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .product-card {
+      border-radius: var(--radius-lg);
+      padding: 12px;
+    }
+
+    .product-image-wrap {
+      aspect-ratio: 1 / 1.1;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.1);
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.04);
+    }
+
+    .product-body {
+      padding: 14px 6px 6px;
+    }
+
+    .product-stock {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d8d8d8;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    .product-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .product-name,
+    .product-price {
+      margin: 0;
+    }
+
+    .product-name {
+      font-size: 1.08rem;
+    }
+
+    .product-price {
+      color: #f0f0f0;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .product-description {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .whatsapp-button {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .about {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+    }
+
+    .site-footer {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto 34px;
+      color: #8f8f8f;
+    }
+
+    .primary-button,
+    .ghost-button,
+    .remove-button,
+    .icon-button,
+    .small-button {
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .primary-button,
+    .ghost-button,
+    .small-button,
+    .remove-button {
+      border-radius: 999px;
+      padding: 12px 18px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #fafafa, #cfcfcf);
+      color: #060606;
+      font-weight: 700;
+    }
+
+    .ghost-button,
+    .small-button,
+    .remove-button {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .primary-button:hover,
+    .ghost-button:hover,
+    .small-button:hover,
+    .remove-button:hover,
+    .icon-button:hover,
+    .floating-edit:hover {
+      transform: translateY(-1px);
+    }
+
+    .floating-edit {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9;
+      padding: 14px 18px;
+      border-radius: 999px;
+      color: #060606;
+      background: linear-gradient(180deg, #ffffff, #d7d7d7);
+      box-shadow: var(--shadow);
+    }
+
+    .modal,
+    .editor-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+    }
+
+    .modal {
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: min(460px, 100%);
+      border-radius: 28px;
+      padding: 22px;
+    }
+
+    .modal-head,
+    .drawer-head,
+    .section-row,
+    .drawer-footer,
+    .drawer-head-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .modal-head h3,
+    .drawer-head h3,
+    .editor-section h4,
+    .editor-product-title {
+      margin: 8px 0 0;
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .editor-drawer {
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .drawer-panel {
+      width: min(560px, 100%);
+      height: 100%;
+      padding: 22px;
+      border-radius: 28px 0 0 28px;
+      border-right: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-scroll {
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .editor-section {
+      padding: 18px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .editor-section:first-of-type {
+      border-top: 0;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #e5e5e5;
+      font-size: 0.92rem;
+    }
+
+    .field-input {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      padding: 14px 14px;
+      outline: none;
+    }
+
+    .field-input::placeholder {
+      color: #8b8b8b;
+    }
+
+    .field-input:focus {
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .field-textarea {
+      min-height: 106px;
+      resize: vertical;
+    }
+
+    .field-file {
+      padding: 10px;
+    }
+
+    .editor-products {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .editor-product-card {
+      border-radius: 20px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .drawer-footer {
+      padding-top: 16px;
+      margin-top: auto;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 30;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #060606;
+      box-shadow: var(--shadow);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 920px) {
+      .site-header {
+        border-radius: 26px;
+        padding: 16px;
+        position: static;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy h1 {
+        max-width: 100%;
+      }
+
+      .hero-visual {
+        justify-content: flex-start;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding-top: 2px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container,
+      .site-header,
+      .site-footer {
+        width: min(100% - 20px, 100%);
+      }
+
+      .hero,
+      .about {
+        padding: 18px;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .product-grid,
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .drawer-panel {
+        border-radius: 28px 28px 0 0;
+        width: 100%;
+        margin-top: 42px;
+        height: calc(100% - 42px);
+      }
+
+      .modal-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-glow bg-one"></div>
+  <div class="background-glow bg-two"></div>
+
+  <header class="site-header glass">
+    <div class="brand-wrap">
+      <img
+        class="brand-profile"
+        id="brandProfileImage"
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+        alt="Foto profile toko"
+      />
+      <span class="brand-dot"></span>
+      <span id="brandName">NOIR STORE</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#beranda" id="navHomeText">Beranda</a>
+      <a href="#produk" id="navProductsText">Produk</a>
+      <a href="#tentang" id="navAboutText">Tentang</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="ghost-button" id="ownerButton">Owner Edit</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero glass" id="beranda">
+      <div class="hero-copy">
+        <span class="eyebrow" id="heroEyebrow">Simple. Minimal. Premium.</span>
+        <h1 id="heroTitle">Koleksi Hitam Putih dengan Sentuhan Liquid Glass</h1>
+        <p id="heroSubtitle">
+          Web toko sederhana dengan nuansa gelap, elegan, dan bersih untuk menampilkan produk pilihanmu.
+        </p>
+        <div class="hero-actions">
+          <a href="#produk" class="primary-button" id="ctaText">Lihat Produk</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame glass">
+          <img
+            id="heroImage"
+            src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80"
+            alt="Hero image"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-head" id="produk">
+      <div>
+        <span class="eyebrow" id="catalogEyebrow">Katalog</span>
+        <h2 id="productSectionTitle">Produk Pilihan</h2>
+      </div>
+      <p class="section-note" id="sectionNote">Semua konten bisa diubah lewat menu owner edit.</p>
+    </section>
+
+    <section id="productGrid" class="product-grid"></section>
+
+    <section class="about glass" id="tentang">
+      <div>
+        <span class="eyebrow" id="aboutEyebrow">Tentang Toko</span>
+        <h2 id="aboutTitle">Desain fokus pada produk</h2>
+      </div>
+      <p id="aboutText">
+        Tampilan dibuat minimalis agar nama barang, harga, dan gambar tetap jadi pusat perhatian. Panel edit owner memudahkan pengelolaan tanpa menyentuh kode.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footerText">© 2026 Noir Store. Tampilan dark minimalis dengan aksen glass.</p>
+  </footer>
+
+  <button class="floating-edit hidden" id="floatingEditButton">Edit Konten</button>
+
+  <div class="modal hidden" id="loginModal">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Owner Access</span>
+          <h3>Masuk ke menu edit</h3>
+        </div>
+        <button class="icon-button" id="closeLoginModal" aria-label="Tutup modal">✕</button>
+      </div>
+
+      <label class="field-label" for="ownerPassword">Masukkan password owner</label>
+      <input class="field-input" id="ownerPassword" type="password" placeholder="Masukkan password" />
+
+      <div class="modal-actions">
+        <button class="ghost-button" id="cancelLoginButton">Batal</button>
+        <button class="primary-button" id="loginSubmitButton">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="editor-drawer hidden" id="editorDrawer">
+    <div class="drawer-panel glass">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow">Owner Menu</span>
+          <h3>Edit semua konten</h3>
+        </div>
+        <div class="drawer-head-actions">
+          <button class="ghost-button small-button" id="logoutButton">Logout</button>
+          <button class="icon-button" id="closeDrawerButton" aria-label="Tutup panel">✕</button>
+        </div>
+      </div>
+
+      <div class="drawer-scroll">
+        <section class="editor-section">
+          <h4>Pengaturan umum</h4>
+          <div class="field-grid">
+            <label>
+              <span class="field-label">Nama brand</span>
+              <input class="field-input" id="inputBrandName" type="text" />
+            </label>
+            <label>
+              <span class="field-label">Teks menu beranda</span>
+              <input class="field-input" id="inputNavHomeText" type="text" />
+            </label>
+            <label>
+              <span class="field-label">Teks menu produk</span>
+              <input class="field-input" id="inputNavProductsText" type="text" />
+            </label>
+            <label>
+              <span class="field-label">Teks menu tentang</span>
+              <input class="field-input" id="inputNavAboutText" type="text" />
+            </label>
+            <label>
+              <span class="field-label">Teks kecil hero</span>
+              <input class="field-input" id="inputHeroEyebrow" type="text" />
+            </label>
+            <label>
+              <span class="field-label">Judul hero</span>
+              <input class="field-input" id="inputHeroTitle" type="text" />
+            </label>
+            <label class="full-width">
+              <span class="field-label">Subtitle hero</span>
+              <textarea class="field-input field-textarea" id="inputHeroSubtitle"></textarea>
+            </label>
+            <label>
+              <span class="field-label">Teks tombol</span>
+              <input class="field-input" id="inputCtaText" type="text" />
+            </label>
+            <label>
+              <span class="field-label">Judul section produk</span>
+              <input class="field-input" id="inputProductSectionTitle" type="text" />
+            </label>
+            <label>
+              <span class="field-label">Teks kecil katalog</span>
+              <input class="field-input" id="inputCatalogEyebrow" type="text" />
+            </label>
+            <label class="full-width">
+              <span class="field-label">Catatan section produk</span>
+              <input class="field-input" id="inputSectionNote" type="text" />
+            </label>
+            <label>
+              <span class="field-label">Judul tentang</span>
+              <input class="field-input" id="inputAboutTitle" type="text" />
+            </label>
+            <label>
+              <span class="field-label">Teks kecil tentang</span>
+              <input class="field-input" id="inputAboutEyebrow" type="text" />
+            </label>
+            <label class="full-width">
+              <span class="field-label">Teks tentang</span>
+              <textarea class="field-input field-textarea" id="inputAboutText"></textarea>
+            </label>
+            <label class="full-width">
+              <span class="field-label">Teks tombol WhatsApp</span>
+              <input class="field-input" id="inputWhatsappButtonText" type="text" />
+            </label>
+            <label class="full-width">
+              <span class="field-label">Teks footer</span>
+              <input class="field-input" id="inputFooterText" type="text" />
+            </label>
+            <label class="full-width">
+              <span class="field-label">URL foto profile toko</span>
+              <input class="field-input" id="inputBrandProfileImage" type="text" placeholder="https://..." />
+            </label>
+            <label class="full-width">
+              <span class="field-label">Upload foto profile toko</span>
+              <input class="field-input field-file" id="uploadBrandProfileImage" type="file" accept="image/*" />
+            </label>
+            <label class="full-width">
+              <span class="field-label">URL gambar hero</span>
+              <input class="field-input" id="inputHeroImage" type="text" placeholder="https://..." />
+            </label>
+            <label class="full-width">
+              <span class="field-label">Upload gambar hero</span>
+              <input class="field-input field-file" id="uploadHeroImage" type="file" accept="image/*" />
+            </label>
+          </div>
+        </section>
+
+        <section class="editor-section">
+          <div class="section-row">
+            <h4>Produk</h4>
+            <button class="ghost-button small-button" id="addProductButton">Tambah Produk</button>
+          </div>
+          <div id="editorProducts" class="editor-products"></div>
+        </section>
+
+        <section class="editor-section">
+          <h4>Keamanan owner</h4>
+          <div class="field-grid">
+            <label class="full-width">
+              <span class="field-label">Ganti password owner</span>
+              <input class="field-input" id="inputAdminPassword" type="text" />
+            </label>
+          </div>
+          <p class="helper-text">Hanya owner yang mengetahui password ini yang bisa membuka menu edit.</p>
+        </section>
+      </div>
+
+      <div class="drawer-footer">
+        <button class="ghost-button" id="resetButton">Reset Data</button>
+        <button class="primary-button" id="saveButton">Simpan Perubahan</button>
+      </div>
+    </div>
+  </aside>
+
+  <template id="productCardTemplate">
+    <article class="product-card glass">
+      <div class="product-image-wrap">
+        <img class="product-image" src="" alt="" />
+      </div>
+      <div class="product-body">
+        <span class="product-stock"></span>
+        <div class="product-head">
+          <h3 class="product-name"></h3>
+          <span class="product-price"></span>
+        </div>
+        <p class="product-description"></p>
+        <a class="primary-button whatsapp-button" href="#" target="_blank" rel="noopener noreferrer">Lanjut via WhatsApp</a>
+      </div>
+    </article>
+  </template>
+
+  <template id="editorProductTemplate">
+    <article class="editor-product-card">
+      <div class="section-row">
+        <h5 class="editor-product-title">Produk</h5>
+        <button class="remove-button" type="button">Hapus</button>
+      </div>
+      <div class="field-grid">
+        <label>
+          <span class="field-label">Nama barang</span>
+          <input class="field-input input-name" type="text" />
+        </label>
+        <label>
+          <span class="field-label">Harga</span>
+          <input class="field-input input-price" type="text" />
+        </label>
+        <label>
+          <span class="field-label">Nomor stok</span>
+          <input class="field-input input-stock" type="text" placeholder="Contoh: STOK-01" />
+        </label>
+        <label class="full-width">
+          <span class="field-label">Deskripsi</span>
+          <textarea class="field-input field-textarea input-description"></textarea>
+        </label>
+        <label class="full-width">
+          <span class="field-label">URL gambar</span>
+          <input class="field-input input-image" type="text" placeholder="https://..." />
+        </label>
+        <label class="full-width">
+          <span class="field-label">Upload gambar</span>
+          <input class="field-input field-file input-upload" type="file" accept="image/*" />
+        </label>
+      </div>
+    </article>
+  </template>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "noir-store-data-v1";
+    const SESSION_KEY = "noir-store-owner-session";
+    const WHATSAPP_NUMBER = "628981224910";
+
+    const defaultData = {
+      brandName: "NOIR STORE",
+      brandProfileImage:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      navHomeText: "Beranda",
+      navProductsText: "Produk",
+      navAboutText: "Tentang",
+      heroEyebrow: "Simple. Minimal. Premium.",
+      heroTitle: "Koleksi Hitam Putih dengan Sentuhan Liquid Glass",
+      heroSubtitle:
+        "Web toko sederhana dengan nuansa gelap, elegan, dan bersih untuk menampilkan produk pilihanmu.",
+      ctaText: "Lihat Produk",
+      catalogEyebrow: "Katalog",
+      productSectionTitle: "Produk Pilihan",
+      sectionNote: "Semua konten bisa diubah lewat menu owner edit.",
+      aboutEyebrow: "Tentang Toko",
+      aboutTitle: "Desain fokus pada produk",
+      aboutText:
+        "Tampilan dibuat minimalis agar nama barang, harga, dan gambar tetap jadi pusat perhatian. Panel edit owner memudahkan pengelolaan tanpa menyentuh kode.",
+      whatsappButtonText: "Lanjut via WhatsApp",
+      footerText: "© 2026 Noir Store. Tampilan dark minimalis dengan aksen glass.",
+      heroImage:
+        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80",
+      adminPassword: "pharelstur-psp",
+      products: [
+        {
+          id: createId(),
+          name: "Monochrome Jacket",
+          stockCode: "STOK-01",
+          price: "Rp 429.000",
+          description: "Jaket premium dengan siluet clean dan warna hitam matte yang elegan.",
+          image:
+            "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: createId(),
+          name: "Classic White Tee",
+          stockCode: "STOK-02",
+          price: "Rp 179.000",
+          description: "Kaos putih minimalis, ringan, nyaman, dan cocok untuk tampilan modern.",
+          image:
+            "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: createId(),
+          name: "Shadow Sneakers",
+          stockCode: "STOK-03",
+          price: "Rp 599.000",
+          description: "Sneakers hitam-putih dengan detail sederhana dan karakter premium.",
+          image:
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    };
+
+    let storeData = loadData();
+
+    const els = {
+      brandName: document.getElementById("brandName"),
+      brandProfileImage: document.getElementById("brandProfileImage"),
+      navHomeText: document.getElementById("navHomeText"),
+      navProductsText: document.getElementById("navProductsText"),
+      navAboutText: document.getElementById("navAboutText"),
+      heroEyebrow: document.getElementById("heroEyebrow"),
+      heroTitle: document.getElementById("heroTitle"),
+      heroSubtitle: document.getElementById("heroSubtitle"),
+      ctaText: document.getElementById("ctaText"),
+      catalogEyebrow: document.getElementById("catalogEyebrow"),
+      productSectionTitle: document.getElementById("productSectionTitle"),
+      sectionNote: document.getElementById("sectionNote"),
+      aboutEyebrow: document.getElementById("aboutEyebrow"),
+      aboutTitle: document.getElementById("aboutTitle"),
+      aboutText: document.getElementById("aboutText"),
+      footerText: document.getElementById("footerText"),
+      heroImage: document.getElementById("heroImage"),
+      productGrid: document.getElementById("productGrid"),
+      productCardTemplate: document.getElementById("productCardTemplate"),
+      editorProductTemplate: document.getElementById("editorProductTemplate"),
+      ownerButton: document.getElementById("ownerButton"),
+      floatingEditButton: document.getElementById("floatingEditButton"),
+      loginModal: document.getElementById("loginModal"),
+      closeLoginModal: document.getElementById("closeLoginModal"),
+      cancelLoginButton: document.getElementById("cancelLoginButton"),
+      loginSubmitButton: document.getElementById("loginSubmitButton"),
+      ownerPassword: document.getElementById("ownerPassword"),
+      editorDrawer: document.getElementById("editorDrawer"),
+      closeDrawerButton: document.getElementById("closeDrawerButton"),
+      logoutButton: document.getElementById("logoutButton"),
+      addProductButton: document.getElementById("addProductButton"),
+      saveButton: document.getElementById("saveButton"),
+      resetButton: document.getElementById("resetButton"),
+      editorProducts: document.getElementById("editorProducts"),
+      toast: document.getElementById("toast"),
+      inputBrandName: document.getElementById("inputBrandName"),
+      inputNavHomeText: document.getElementById("inputNavHomeText"),
+      inputNavProductsText: document.getElementById("inputNavProductsText"),
+      inputNavAboutText: document.getElementById("inputNavAboutText"),
+      inputHeroEyebrow: document.getElementById("inputHeroEyebrow"),
+      inputHeroTitle: document.getElementById("inputHeroTitle"),
+      inputHeroSubtitle: document.getElementById("inputHeroSubtitle"),
+      inputCtaText: document.getElementById("inputCtaText"),
+      inputCatalogEyebrow: document.getElementById("inputCatalogEyebrow"),
+      inputProductSectionTitle: document.getElementById("inputProductSectionTitle"),
+      inputSectionNote: document.getElementById("inputSectionNote"),
+      inputAboutEyebrow: document.getElementById("inputAboutEyebrow"),
+      inputAboutTitle: document.getElementById("inputAboutTitle"),
+      inputAboutText: document.getElementById("inputAboutText"),
+      inputWhatsappButtonText: document.getElementById("inputWhatsappButtonText"),
+      inputFooterText: document.getElementById("inputFooterText"),
+      inputBrandProfileImage: document.getElementById("inputBrandProfileImage"),
+      uploadBrandProfileImage: document.getElementById("uploadBrandProfileImage"),
+      inputHeroImage: document.getElementById("inputHeroImage"),
+      uploadHeroImage: document.getElementById("uploadHeroImage"),
+      inputAdminPassword: document.getElementById("inputAdminPassword")
+    };
+
+    renderAll();
+    attachEvents();
+    syncOwnerState();
+
+    function attachEvents() {
+      els.ownerButton.addEventListener("click", handleOwnerAccess);
+      els.floatingEditButton.addEventListener("click", openEditor);
+      els.closeLoginModal.addEventListener("click", closeLogin);
+      els.cancelLoginButton.addEventListener("click", closeLogin);
+      els.loginSubmitButton.addEventListener("click", submitLogin);
+      els.ownerPassword.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") submitLogin();
+      });
+
+      els.closeDrawerButton.addEventListener("click", closeEditor);
+      els.logoutButton.addEventListener("click", logoutOwner);
+      els.addProductButton.addEventListener("click", () => {
+        storeData.products.push({
+          id: createId(),
+          name: "Produk Baru",
+          stockCode: `STOK-0${storeData.products.length + 1}`,
+          price: "Rp 0",
+          description: "Tambahkan deskripsi produk di sini.",
+          image:
+            "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
+        });
+        renderEditorProducts();
+        showToast("Produk baru ditambahkan");
+      });
+
+      els.saveButton.addEventListener("click", saveAllChanges);
+      els.resetButton.addEventListener("click", resetData);
+      els.uploadBrandProfileImage.addEventListener("change", async (event) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const dataUrl = await fileToDataURL(file);
+        els.inputBrandProfileImage.value = dataUrl;
+        showToast("Foto profile toko dipilih");
+      });
+      els.uploadHeroImage.addEventListener("change", async (event) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const dataUrl = await fileToDataURL(file);
+        els.inputHeroImage.value = dataUrl;
+        showToast("Gambar hero dipilih");
+      });
+
+      els.loginModal.addEventListener("click", (event) => {
+        if (event.target === els.loginModal) closeLogin();
+      });
+
+      els.editorDrawer.addEventListener("click", (event) => {
+        if (event.target === els.editorDrawer) closeEditor();
+      });
+    }
+
+    function renderAll() {
+      renderContent();
+      fillEditorInputs();
+      renderProducts();
+      renderEditorProducts();
+    }
+
+    function renderContent() {
+      document.title = storeData.brandName;
+      els.brandName.textContent = storeData.brandName;
+      els.brandProfileImage.src = storeData.brandProfileImage;
+      els.navHomeText.textContent = storeData.navHomeText;
+      els.navProductsText.textContent = storeData.navProductsText;
+      els.navAboutText.textContent = storeData.navAboutText;
+      els.heroEyebrow.textContent = storeData.heroEyebrow;
+      els.heroTitle.textContent = storeData.heroTitle;
+      els.heroSubtitle.textContent = storeData.heroSubtitle;
+      els.ctaText.textContent = storeData.ctaText;
+      els.catalogEyebrow.textContent = storeData.catalogEyebrow;
+      els.productSectionTitle.textContent = storeData.productSectionTitle;
+      els.sectionNote.textContent = storeData.sectionNote;
+      els.aboutEyebrow.textContent = storeData.aboutEyebrow;
+      els.aboutTitle.textContent = storeData.aboutTitle;
+      els.aboutText.textContent = storeData.aboutText;
+      els.footerText.textContent = storeData.footerText;
+      els.heroImage.src = storeData.heroImage;
+    }
+
+    function fillEditorInputs() {
+      els.inputBrandName.value = storeData.brandName;
+      els.inputBrandProfileImage.value = storeData.brandProfileImage;
+      els.inputNavHomeText.value = storeData.navHomeText;
+      els.inputNavProductsText.value = storeData.navProductsText;
+      els.inputNavAboutText.value = storeData.navAboutText;
+      els.inputHeroEyebrow.value = storeData.heroEyebrow;
+      els.inputHeroTitle.value = storeData.heroTitle;
+      els.inputHeroSubtitle.value = storeData.heroSubtitle;
+      els.inputCtaText.value = storeData.ctaText;
+      els.inputCatalogEyebrow.value = storeData.catalogEyebrow;
+      els.inputProductSectionTitle.value = storeData.productSectionTitle;
+      els.inputSectionNote.value = storeData.sectionNote;
+      els.inputAboutEyebrow.value = storeData.aboutEyebrow;
+      els.inputAboutTitle.value = storeData.aboutTitle;
+      els.inputAboutText.value = storeData.aboutText;
+      els.inputWhatsappButtonText.value = storeData.whatsappButtonText;
+      els.inputFooterText.value = storeData.footerText;
+      els.inputHeroImage.value = storeData.heroImage;
+      els.inputAdminPassword.value = storeData.adminPassword;
+    }
+
+    function renderProducts() {
+      els.productGrid.innerHTML = "";
+
+      storeData.products.forEach((product) => {
+        const node = els.productCardTemplate.content.firstElementChild.cloneNode(true);
+        node.querySelector(".product-image").src = product.image;
+        node.querySelector(".product-image").alt = product.name;
+        node.querySelector(".product-stock").textContent = product.stockCode || "STOK";
+        node.querySelector(".product-name").textContent = product.name;
+        node.querySelector(".product-price").textContent = product.price;
+        node.querySelector(".product-description").textContent = product.description;
+        node.querySelector(".whatsapp-button").textContent = storeData.whatsappButtonText;
+        node.querySelector(".whatsapp-button").href = createWhatsAppUrl(product);
+        els.productGrid.appendChild(node);
+      });
+    }
+
+    function renderEditorProducts() {
+      els.editorProducts.innerHTML = "";
+
+      storeData.products.forEach((product, index) => {
+        const node = els.editorProductTemplate.content.firstElementChild.cloneNode(true);
+        node.dataset.id = product.id;
+        node.querySelector(".editor-product-title").textContent = `Produk ${index + 1}`;
+
+        const inputName = node.querySelector(".input-name");
+        const inputPrice = node.querySelector(".input-price");
+        const inputStock = node.querySelector(".input-stock");
+        const inputDescription = node.querySelector(".input-description");
+        const inputImage = node.querySelector(".input-image");
+        const inputUpload = node.querySelector(".input-upload");
+        const removeButton = node.querySelector(".remove-button");
+
+        inputName.value = product.name;
+        inputPrice.value = product.price;
+        inputStock.value = product.stockCode || "";
+        inputDescription.value = product.description;
+        inputImage.value = product.image;
+
+        inputUpload.addEventListener("change", async (event) => {
+          const file = event.target.files?.[0];
+          if (!file) return;
+          const dataUrl = await fileToDataURL(file);
+          inputImage.value = dataUrl;
+          showToast("Gambar produk dipilih");
+        });
+
+        removeButton.addEventListener("click", () => {
+          storeData.products = storeData.products.filter((item) => item.id !== product.id);
+          renderEditorProducts();
+          showToast("Produk dihapus");
+        });
+
+        els.editorProducts.appendChild(node);
+      });
+    }
+
+    function handleOwnerAccess() {
+      if (isOwnerLoggedIn()) {
+        openEditor();
+        return;
+      }
+
+      els.loginModal.classList.remove("hidden");
+      els.ownerPassword.value = "";
+      els.ownerPassword.focus();
+    }
+
+    function submitLogin() {
+      const entered = els.ownerPassword.value.trim();
+
+      if (entered !== storeData.adminPassword) {
+        showToast("Password salah");
+        return;
+      }
+
+      sessionStorage.setItem(SESSION_KEY, "true");
+      closeLogin();
+      syncOwnerState();
+      openEditor();
+      showToast("Login owner berhasil");
+    }
+
+    function logoutOwner() {
+      sessionStorage.removeItem(SESSION_KEY);
+      syncOwnerState();
+      closeEditor();
+      showToast("Logout berhasil");
+    }
+
+    function openEditor() {
+      if (!isOwnerLoggedIn()) {
+        handleOwnerAccess();
+        return;
+      }
+
+      fillEditorInputs();
+      renderEditorProducts();
+      els.editorDrawer.classList.remove("hidden");
+    }
+
+    function closeEditor() {
+      els.editorDrawer.classList.add("hidden");
+    }
+
+    function closeLogin() {
+      els.loginModal.classList.add("hidden");
+    }
+
+    function syncOwnerState() {
+      const loggedIn = isOwnerLoggedIn();
+      els.floatingEditButton.classList.toggle("hidden", !loggedIn);
+      els.ownerButton.textContent = loggedIn ? "Buka Edit" : "Owner Edit";
+    }
+
+    function saveAllChanges() {
+      const productCards = [...els.editorProducts.querySelectorAll(".editor-product-card")];
+
+      storeData.brandName = els.inputBrandName.value.trim() || defaultData.brandName;
+      storeData.brandProfileImage =
+        els.inputBrandProfileImage.value.trim() || defaultData.brandProfileImage;
+      storeData.navHomeText = els.inputNavHomeText.value.trim() || defaultData.navHomeText;
+      storeData.navProductsText = els.inputNavProductsText.value.trim() || defaultData.navProductsText;
+      storeData.navAboutText = els.inputNavAboutText.value.trim() || defaultData.navAboutText;
+      storeData.heroEyebrow = els.inputHeroEyebrow.value.trim() || defaultData.heroEyebrow;
+      storeData.heroTitle = els.inputHeroTitle.value.trim() || defaultData.heroTitle;
+      storeData.heroSubtitle = els.inputHeroSubtitle.value.trim() || defaultData.heroSubtitle;
+      storeData.ctaText = els.inputCtaText.value.trim() || defaultData.ctaText;
+      storeData.catalogEyebrow = els.inputCatalogEyebrow.value.trim() || defaultData.catalogEyebrow;
+      storeData.productSectionTitle =
+        els.inputProductSectionTitle.value.trim() || defaultData.productSectionTitle;
+      storeData.sectionNote = els.inputSectionNote.value.trim() || defaultData.sectionNote;
+      storeData.aboutEyebrow = els.inputAboutEyebrow.value.trim() || defaultData.aboutEyebrow;
+      storeData.aboutTitle = els.inputAboutTitle.value.trim() || defaultData.aboutTitle;
+      storeData.aboutText = els.inputAboutText.value.trim() || defaultData.aboutText;
+      storeData.whatsappButtonText =
+        els.inputWhatsappButtonText.value.trim() || defaultData.whatsappButtonText;
+      storeData.footerText = els.inputFooterText.value.trim() || defaultData.footerText;
+      storeData.heroImage = els.inputHeroImage.value.trim() || defaultData.heroImage;
+      storeData.adminPassword = els.inputAdminPassword.value.trim() || defaultData.adminPassword;
+
+      storeData.products = productCards.map((card, index) => ({
+        id: card.dataset.id || createId(),
+        name: card.querySelector(".input-name").value.trim() || `Produk ${index + 1}`,
+        stockCode: card.querySelector(".input-stock").value.trim() || `STOK-0${index + 1}`,
+        price: card.querySelector(".input-price").value.trim() || "Rp 0",
+        description:
+          card.querySelector(".input-description").value.trim() || "Tambahkan deskripsi produk.",
+        image:
+          card.querySelector(".input-image").value.trim() ||
+          "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
+      }));
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData));
+      renderAll();
+      syncOwnerState();
+      showToast("Perubahan berhasil disimpan");
+    }
+
+    function resetData() {
+      const confirmed = window.confirm("Reset semua data ke tampilan awal?");
+      if (!confirmed) return;
+
+      storeData = JSON.parse(JSON.stringify(defaultData));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData));
+      renderAll();
+      showToast("Data berhasil direset");
+    }
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return JSON.parse(JSON.stringify(defaultData));
+
+        const parsed = JSON.parse(saved);
+        const nextProducts =
+          Array.isArray(parsed.products) && parsed.products.length
+            ? parsed.products.map((product, index) => ({
+                ...product,
+                stockCode: product.stockCode || `STOK-0${index + 1}`
+              }))
+            : defaultData.products;
+
+        return {
+          ...JSON.parse(JSON.stringify(defaultData)),
+          ...parsed,
+          adminPassword:
+            parsed.adminPassword && parsed.adminPassword !== "ios26-owner"
+              ? parsed.adminPassword
+              : defaultData.adminPassword,
+          products: nextProducts
+        };
+      } catch (error) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.remove("hidden");
+
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        els.toast.classList.add("hidden");
+      }, 2200);
+    }
+
+    function isOwnerLoggedIn() {
+      return sessionStorage.getItem(SESSION_KEY) === "true";
+    }
+
+    function createId() {
+      return Math.random().toString(36).slice(2, 10);
+    }
+
+    function createWhatsAppUrl(product) {
+      const message = [
+        "Halo, saya ingin melanjutkan transaksi untuk barang berikut:",
+        `Nama barang: ${product.name}`,
+        `Nomor stok: ${product.stockCode || "-"}`,
+        `Harga: ${product.price}`
+      ].join("\n");
+
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+  </script>
+</body>
+</html>
